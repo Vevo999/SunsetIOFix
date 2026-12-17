@@ -2,6 +2,8 @@
 
 Open-source stutter fix for **Sunset Overdrive (PC)** on fast SSDs.
 
+📖 **[Quick tutorial (English / Português)](TUTORIAL.md)**
+
 On NVMe/SATA SSDs the game streams a whole batch of textures in a single frame and then
 creates hundreds of GPU resources at once, which causes traversal hitches (20-200 ms).
 On old HDDs this doesn't happen because the data arrives slowly. SunsetIOFix paces the
