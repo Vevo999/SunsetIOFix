@@ -1,0 +1,119 @@
+==========================================================
+ SunsetIOFix v2.6.1 - Sunset Overdrive (PC) - WINDOWS - DIRECTX 11 NATIVO
+ Correção de travamentos (stutters) de travessia em SSD
+==========================================================
+
+O QUE FAZ
+---------
+- Acaba com os picos de 35-150 ms ao atravessar a cidade. A causa era
+  a thread de render esperando a GPU devolver um buffer pequeno (Map READ)
+  a cada frame. A DLL espera no máximo 12 ms e nunca trava o jogo.
+- Controla as rajadas de leitura do streaming no SSD (assets_archive).
+- Pré-compila os shaders do jogo no início (SunsetShaderCache.bin),
+  reduzindo os engasgos ao carregar áreas novas.
+- Opção para desligar granulado (film grain) e motion blur sem mexer no save.
+- Limitador de FPS próprio (opcional) para frametime mais uniforme.
+- Grava um log (SunsetIOFix.log) com o frametime e as causas de cada pico.
+
+Não mexe em texturas, sombras ou pop-in. Os gráficos só mudam se você ligar as opções de granulado/motion blur. Não altera o Sunset.exe.
+
+ARQUIVOS
+--------
+  XInput9_1_0.dll    -> a correção (carregada automaticamente pelo jogo)
+  SunsetIOFix.ini    -> configurações
+  LEIA-ME_Tutorial_DX11.txt      -> este tutorial (português)
+  README_Tutorial_DX11_EN.txt    -> tutorial em inglês
+  source/                        -> código-fonte completo da DLL + build.sh + licença do MinHook
+  SHA256SUMS.txt                 -> soma de verificação dos arquivos
+
+VERSÃO DIRECTX 11 NATIVO
+------------------------
+Esta versão é para jogar com o DirectX 11 original do jogo, sem DXVK.
+- Se você tiver DXVK na pasta do jogo (d3d11.dll e dxgi.dll ao lado do
+  Sunset.exe), renomeie os dois para d3d11.dll.dxvk e dxgi.dll.dxvk.
+  Para voltar ao DXVK, é só tirar o .dxvk do nome.
+  (O XInput9_1_0.dll do mod não tem nada a ver com o DXVK; ele fica.)
+- Sem DXVK o dxvk.conf não vale. Para filtro anisotrópico x16, ligue no
+  painel da placa: NVIDIA (Painel de Controle > Gerenciar configurações 3D >
+  Filtragem anisotrópica 16x), AMD (Adrenalin > Jogos > Gráficos >
+  Filtragem anisotrópica 16x) ou Intel (Graphics Command Center).
+- O que muda nesta versão: se o jogo criar o DirectX 11 em modo de uma
+  thread só, a DLL libera o modo multi-thread para a pré-compilação de
+  shaders ser segura no driver nativo (o DXVK já fazia isso sozinho).
+  O log mostra a linha "D3D11CreateDevice: ... runtime=" com o d3d11.dll
+  que está sendo usado (C:\Windows\System32\d3d11.dll = DirectX nativo).
+
+INSTALAÇÃO
+----------
+1. Feche o jogo.
+2. Abra a pasta do jogo. Na Steam: clique com o direito em
+   Sunset Overdrive > Gerenciar > Explorar arquivos locais.
+   (é a pasta onde fica o Sunset.exe, ex.: C:\Program Files (x86)\Steam\steamapps\common\SunsetOverdrive)
+3. Copie XInput9_1_0.dll e SunsetIOFix.ini para essa pasta,
+   ao lado do Sunset.exe. Se perguntar, substitua.
+4. Abra o jogo normalmente.
+5. Para confirmar: depois de jogar, deve aparecer SunsetIOFix.log na pasta
+   do jogo com a linha "SunsetIOFix 2.6 loaded".
+
+PRIMEIRA VEZ
+------------
+Na primeira partida a DLL grava os shaders que o jogo usa em
+SunsetShaderCache.bin. A partir da segunda vez que abrir o jogo,
+eles são pré-compilados no início e os carregamentos de área
+ficam mais lisos. Quanto mais você jogar, mais completo fica o cache.
+
+LIMITADOR DE FPS (OPCIONAL)
+---------------------------
+Abra SunsetIOFix.ini no Bloco de Notas e altere a linha FPSLimit:
+  FPSLimit=0      -> desligado (padrão)
+  Com G-Sync/FreeSync use cerca de 3 abaixo da taxa do monitor:
+  60 Hz = 57 | 144 Hz = 141 | 165 Hz = 162 | 200 Hz = 197 | 240 Hz = 237
+Por que 3 abaixo: se o FPS encostar na taxa do monitor, o VRR desliga e
+entra o V-Sync, o que aumenta a latência e pode engasgar.
+Desligue outros limitadores (Painel NVIDIA, RTSS, AMD Adrenalin).
+
+AJUSTES ÚTEIS NO SunsetIOFix.ini
+--------------------------------
+  ReadbackFix=1          -> correção dos picos de travessia (deixe 1)
+  ReadbackMaxWaitMs=12   -> se notar sombras piscando, suba para 16 ou 20
+  MaxMBps=600 / BurstMB=2 -> entrega as texturas do SSD aos poucos (evita picos de travessia).
+                           Ainda com picos? desça MaxMBps para 300 ou BurstMB para 1.
+  LoaderBudgetMs=2       -> limite de criação de texturas em segundo plano por frame (0 = desligado)
+  ShaderPrecache=1       -> pré-compilação de shaders (deixe 1)
+  ShaderReuse=1          -> entrega o shader pronto ao jogo (sem engasgo de shaders no início)
+  DisableFilmGrain=1     -> desliga o granulado da tela (padrão 0 = segue o menu)
+  DisableMotionBlur=1    -> desliga o motion blur (padrão 0 = segue o menu)
+  Log=1 / FrameTimeLog=1 -> log; coloque 0 nos dois para não gravar nada
+
+COMPATIBILIDADE
+---------------
+- Funciona em qualquer PC com Windows 10/11 64 bits e qualquer GPU (NVIDIA, AMD, Intel).
+- Não precisa de DXVK, ReShade ou outro mod. Funciona com o DirectX 11 normal
+  do jogo e também junto com DXVK, ReShade e DLSS se você usar.
+- Funciona em SSD, NVMe ou HDD; o ganho maior é em SSD/NVMe.
+- Não usa nenhum caminho fixo: tudo é lido/gravado na pasta do Sunset.exe.
+- Se outro mod já usar o nome XInput9_1_0.dll, só pode ficar um dos dois.
+
+ANTIVÍRUS / AVISO FALSO
+-----------------------
+A DLL é um "proxy" do XInput que intercepta funções do jogo (leitura de arquivos e
+DirectX) para corrigir os engasgos. Mods desse tipo (como ReShade, DXVK, SpecialK)
+às vezes geram alerta falso em antivírus por heurística. Esta DLL:
+- não é compactada nem ofuscada, tem informação de versão (Propriedades > Detalhes);
+- não acessa a internet, não altera o Sunset.exe nem arquivos fora da pasta do jogo;
+- só grava SunsetIOFix.log e SunsetShaderCache.bin na pasta do jogo;
+- tem o código-fonte completo na pasta source/ (compile você mesmo com build.sh);
+- o SHA256SUMS.txt permite conferir que o arquivo não foi alterado.
+
+DESINSTALAR
+-----------
+Apague XInput9_1_0.dll, SunsetIOFix.ini, SunsetIOFix.log e
+SunsetShaderCache.bin da pasta do jogo. Ou coloque Enabled=0 e
+ReadbackFix=0 no .ini para desligar sem apagar.
+
+PROBLEMAS
+---------
+- Sombras estranhas: aumente ReadbackMaxWaitMs (16-20) ou use ReadbackFix=0.
+- Jogo não abre: apague XInput9_1_0.dll e veja se abre; envie o SunsetIOFix.log.
+- Controle não funciona: a DLL repassa o XInput para o Windows. Confirme
+  que existe C:\Windows\System32\XInput9_1_0.dll.

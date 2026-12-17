@@ -1,0 +1,115 @@
+==========================================================
+ SunsetIOFix v2.6.1 - Sunset Overdrive (PC) - LINUX / STEAM DECK
+ Correção de travamentos (stutters) de travessia em SSD
+ (Proton, Wine, Lutris, Heroic)
+==========================================================
+
+O jogo só existe para Windows, então no Linux ele roda pelo Proton/Wine.
+A correção é a mesma DLL do Windows. A diferença é que é preciso dizer
+ao Proton para usar a DLL do mod no lugar da dele (WINEDLLOVERRIDES).
+
+O QUE FAZ
+---------
+- Acaba com os picos de 35-150 ms ao atravessar a cidade (a thread de render
+  esperava a GPU devolver um buffer pequeno a cada frame; a DLL limita essa
+  espera a 12 ms).
+- Controla as rajadas de leitura do streaming no SSD/NVMe.
+- Pré-compila os shaders do jogo no início (SunsetShaderCache.bin).
+- Opção para desligar granulado (film grain) e motion blur sem mexer no save.
+- Limitador de FPS próprio (opcional) e log de frametime.
+Não mexe em texturas, sombras ou pop-in. Os gráficos só mudam se você ligar as opções de granulado/motion blur.
+
+ARQUIVOS
+--------
+  XInput9_1_0.dll           -> a correção
+  SunsetIOFix.ini           -> configurações
+  instalar.sh               -> instalador automático (opcional)
+  LEIA-ME_Tutorial_Linux.txt   -> este tutorial (português)
+  README_Tutorial_Linux_EN.txt -> tutorial em inglês
+
+INSTALAÇÃO AUTOMÁTICA (Steam nativa ou Flatpak)
+-----------------------------------------------
+1. Extraia este .rar (no Linux: unrar x arquivo.rar, ou o gerenciador
+   de arquivos com suporte a RAR; no Steam Deck use o Modo Desktop e o Ark).
+2. Abra um terminal na pasta extraída e rode:
+       chmod +x instalar.sh
+       ./instalar.sh
+   Ele procura a pasta do jogo nas bibliotecas da Steam e copia os arquivos.
+   Se não achar, passe o caminho:  ./instalar.sh "/caminho/do/SunsetOverdrive"
+3. Faça o passo OPÇÕES DE INICIALIZAÇÃO abaixo (obrigatório).
+
+INSTALAÇÃO MANUAL
+-----------------
+1. Na Steam: botão direito em Sunset Overdrive > Gerenciar >
+   Explorar arquivos locais (pasta do Sunset.exe). Normalmente:
+   ~/.local/share/Steam/steamapps/common/SunsetOverdrive
+   (Steam Deck com cartão SD: /run/media/<cartão>/steamapps/common/SunsetOverdrive)
+2. Copie XInput9_1_0.dll e SunsetIOFix.ini para essa pasta.
+
+OPÇÕES DE INICIALIZAÇÃO (OBRIGATÓRIO)
+-------------------------------------
+Steam > botão direito em Sunset Overdrive > Propriedades > Geral >
+Opções de inicialização, cole exatamente:
+
+    WINEDLLOVERRIDES="xinput9_1_0=n,b" %command%
+
+Sem isso o Proton usa o XInput embutido dele e o mod não carrega.
+(Se já tiver outro override, junte com ponto e vírgula, ex.:
+ WINEDLLOVERRIDES="xinput9_1_0=n,b;dxgi=n,b" %command%)
+
+Lutris: Configurar > Opções do sistema > Variáveis de ambiente:
+    WINEDLLOVERRIDES = xinput9_1_0=n,b
+Heroic: Configurações do jogo > Avançado > Variáveis de ambiente, o mesmo.
+
+CONFIRMAR QUE FUNCIONOU
+-----------------------
+Depois de jogar, deve existir SunsetIOFix.log na pasta do jogo com a linha
+"SunsetIOFix 2.6 loaded". Se o arquivo não aparecer, a opção de
+inicialização não foi aplicada.
+
+PRIMEIRA VEZ
+------------
+Na primeira partida a DLL grava os shaders em SunsetShaderCache.bin.
+Da segunda vez em diante eles são pré-compilados no início.
+(O Proton já usa DXVK, então isso também alimenta o cache do DXVK.)
+
+LIMITADOR DE FPS (OPCIONAL)
+---------------------------
+Edite SunsetIOFix.ini e mude FPSLimit (0 = desligado):
+  Steam Deck LCD 60 Hz = 60 (ou 57 com VRR externo) | Deck OLED 90 Hz = 90
+  Monitor com VRR: ~3 abaixo da taxa (144 Hz = 141, 165 = 162, 200 = 197, 240 = 237)
+No Steam Deck, deixe o limitador do menu de desempenho DESLIGADO se usar o da DLL
+(ou use só o do Deck e deixe FPSLimit=0). Também não use junto com MangoHud fps_limit.
+
+AJUSTES ÚTEIS NO SunsetIOFix.ini
+--------------------------------
+  ReadbackFix=1          -> correção dos picos de travessia (deixe 1)
+  ReadbackMaxWaitMs=12   -> se notar sombras piscando, suba para 16 ou 20
+  ShaderPrecache=1       -> pré-compilação de shaders (deixe 1)
+  ShaderReuse=1          -> entrega o shader pronto ao jogo (sem engasgo de shaders no início)
+  MaxMBps=600 / BurstMB=2 -> entrega as texturas do SSD aos poucos (evita picos de travessia)
+  DisableFilmGrain=1     -> desliga o granulado da tela (padrão 0 = segue o menu)
+  DisableMotionBlur=1    -> desliga o motion blur (padrão 0 = segue o menu)
+
+ANTIVÍRUS / AVISO FALSO
+-----------------------
+A DLL é um "proxy" do XInput que intercepta funções do jogo (leitura de arquivos e
+DirectX) para corrigir os engasgos. Mods desse tipo (como ReShade, DXVK, SpecialK)
+às vezes geram alerta falso em antivírus por heurística. Esta DLL:
+- não é compactada nem ofuscada, tem informação de versão (Propriedades > Detalhes);
+- não acessa a internet, não altera o Sunset.exe nem arquivos fora da pasta do jogo;
+- só grava SunsetIOFix.log e SunsetShaderCache.bin na pasta do jogo;
+- tem o código-fonte completo na pasta source/ (compile você mesmo com build.sh);
+- o SHA256SUMS.txt permite conferir que o arquivo não foi alterado.
+
+DESINSTALAR
+-----------
+Apague XInput9_1_0.dll, SunsetIOFix.ini, SunsetIOFix.log e
+SunsetShaderCache.bin da pasta do jogo e remova a opção de inicialização.
+
+OBSERVAÇÃO
+----------
+Funciona com qualquer GPU (NVIDIA, AMD/RADV, Intel). A DLL não depende de nenhum outro mod e não usa caminhos fixos. Foi testada no Windows
+(inclusive com DXVK, a mesma tecnologia que o Proton
+usa). No Linux ela roda do mesmo jeito pelo Proton, mas ainda não foi
+testada num PC Linux / Steam Deck real. Se der problema, envie o SunsetIOFix.log.

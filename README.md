@@ -48,6 +48,8 @@ sudo apt install git g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64
 ./build.sh          # output: build/XInput9_1_0.dll
 ```
 GitHub Actions (`.github/workflows/build.yml`) builds the same DLL from this source on every push.
+Pushing a tag like `v2.6.1` runs `.github/workflows/release.yml`, which builds the DLL on GitHub and publishes
+the Windows and Linux/Steam Deck zips (with source and SHA-256 checksums) as a GitHub Release.
 
 ## Licenses
 SunsetIOFix is under the MIT license. MinHook is under BSD 2-Clause (see `LICENSE-MinHook.txt`).

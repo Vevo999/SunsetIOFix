@@ -1,0 +1,65 @@
+name: release
+# Push a tag like v2.6.1 to build the DLL on GitHub and publish a release
+# with ready-to-install Windows and Linux/Steam Deck packages.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to release (e.g. v2.6.1)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      TITLE_BASE: "Sunset OverDrive Traversal Stutter for SSD's"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64 zip
+      - run: ./build.sh
+      - name: Package
+        run: |
+          set -euo pipefail
+          V="${TAG}"
+          pack() {
+            name="$1"; extra="$2"
+            d="out/$name"
+            mkdir -p "$d/source"
+            cp build/XInput9_1_0.dll SunsetIOFix.ini "$d/"
+            cp $extra "$d/"
+            chmod +x "$d"/*.sh 2>/dev/null || true
+            cp -r src build.sh README.md TUTORIAL.md LICENSE LICENSE-MinHook.txt "$d/source/"
+            (cd "$d" && find . -type f ! -name SHA256SUMS.txt -printf '%P\n' | sort | xargs sha256sum > SHA256SUMS.txt)
+            (cd out && zip -r -9 "../${name}_${V}.zip" "$name")
+          }
+          pack SunsetIOFix_Windows_DX11 "dist/windows/*"
+          pack SunsetIOFix_Linux_SteamDeck "dist/linux/*"
+          sha256sum build/XInput9_1_0.dll *.zip | sed 's#build/##' > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            cat dist/RELEASE_NOTES.md
+            echo
+            echo '### SHA-256'
+            echo '```'
+            cat SHA256SUMS.txt
+            echo '```'
+            echo
+            echo "Built by GitHub Actions from commit ${GITHUB_SHA} ([build log](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}))."
+          } > notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" *.zip SHA256SUMS.txt --clobber
+            gh release edit "$TAG" --title "$TITLE_BASE $TAG" --notes-file notes.md
+          else
+            gh release create "$TAG" *.zip SHA256SUMS.txt --title "$TITLE_BASE $TAG" --notes-file notes.md --verify-tag
+          fi
