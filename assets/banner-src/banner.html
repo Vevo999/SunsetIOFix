@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bangers;src:url(fonts/Bangers.woff2)}
+@font-face{font-family:Marker;src:url(fonts/PermanentMarker.woff2)}
+@font-face{font-family:Bungee;src:url(fonts/Bungee.woff2)}
+html,body{margin:0;padding:0}
+#c{position:relative;width:1280px;height:640px;overflow:hidden;
+ background:linear-gradient(170deg,#2a0b4a 0%,#7a1a7e 28%,#ff2d8a 52%,#ff7a1f 72%,#ffd21f 100%);}
+svg.full{position:absolute;inset:0}
+.abs{position:absolute}
+.title{left:64px;top:62px;transform:rotate(-6deg);transform-origin:left center}
+.sunset{font-family:Marker;font-size:64px;color:#00f0d8;line-height:1;
+ -webkit-text-stroke:3px #111;paint-order:stroke fill;text-shadow:5px 5px 0 #111;margin-left:10px;letter-spacing:1px}
+.iofix{font-family:Bangers;font-size:230px;line-height:.84;color:#ffe81f;letter-spacing:4px;
+ -webkit-text-stroke:9px #111;paint-order:stroke fill;text-shadow:10px 10px 0 #ff2d8a,19px 19px 0 #111;}
+.tape{left:60px;top:358px;background:#111;color:#fff;font-family:Bungee;font-size:34px;
+ padding:9px 26px 6px;transform:rotate(-3.5deg);box-shadow:7px 7px 0 #00f0d8;
+ clip-path:polygon(0 6%,3% 0,30% 4%,60% 0,97% 3%,100% 0,99% 50%,100% 96%,70% 100%,40% 95%,2% 100%,0 92%,1% 50%)}
+.tape b{color:#ffe81f;font-weight:normal}
+.sticker{font-family:Bungee;font-size:21px;color:#111;padding:8px 16px 5px;border:4px solid #111;
+ box-shadow:5px 5px 0 #111;white-space:nowrap}
+.ver{font-family:Bangers;font-size:58px;color:#fff;background:#ff2d8a;border:6px solid #111;border-radius:50%;
+ width:140px;height:140px;display:flex;align-items:center;justify-content:center;box-shadow:7px 7px 0 #111;
+ -webkit-text-stroke:4px #111;paint-order:stroke fill;letter-spacing:2px}
+.panel{left:800px;top:48px;width:420px;height:262px;background:#fff8e6;border:6px solid #111;
+ box-shadow:10px 10px 0 #111;transform:rotate(3deg)}
+.panel h3{margin:0;font-family:Bangers;font-size:38px;letter-spacing:2px;position:absolute;color:#111}
+.foot{right:34px;bottom:18px;font-family:Bungee;font-size:20px;color:#fff;background:#111;padding:6px 14px 3px;transform:rotate(-2deg);box-shadow:4px 4px 0 #ff2d8a}
+</style></head><body>
+<div id="c">
+<svg class="full" width="1280" height="640" viewBox="0 0 1280 640">
+ <defs>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <circle cx="8" cy="8" r="3" fill="#111" opacity=".18"/></pattern>
+  <pattern id="dots2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <circle cx="6" cy="6" r="2.4" fill="#ffe81f" opacity=".55"/></pattern>
+  <clipPath id="sunclip"><circle cx="1010" cy="470" r="270"/></clipPath>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+   <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0"/></filter>
+  <linearGradient id="sung" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffe81f"/><stop offset=".6" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ff2d8a"/></linearGradient>
+ </defs>
+ <g opacity=".22" fill="#fff" id="rays"></g>
+ <g clip-path="url(#sunclip)">
+  <rect x="700" y="180" width="640" height="600" fill="url(#sung)"/>
+  <rect x="700" y="180" width="640" height="600" fill="url(#dots2)"/>
+  <g fill="#ff2d8a" id="stripes"></g>
+ </g>
+ <circle cx="1010" cy="470" r="270" fill="none" stroke="#111" stroke-width="7"/>
+ <rect width="1280" height="640" fill="url(#dots)"/>
+ <g id="cityfar" fill="#5a1470"></g>
+ <g id="citynear" fill="#1a0630" stroke="#111" stroke-width="3"></g>
+ <g id="rail"></g>
+ <g id="splat"></g>
+ <rect width="1280" height="640" filter="url(#grain)"/>
+</svg>
+<div class="abs panel">
+ <h3 style="left:16px;top:8px">FRAMETIME</h3>
+ <svg width="408" height="250" style="position:absolute;left:0;top:0">
+  <line x1="20" y1="190" x2="392" y2="190" stroke="#111" stroke-width="2" stroke-dasharray="8 6" opacity=".35"/>
+  <polyline id="before" fill="none" stroke="#ff1f4a" stroke-width="5" stroke-linejoin="round"/>
+  <polyline id="after" fill="none" stroke="#00b89c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="204" y1="55" x2="204" y2="235" stroke="#111" stroke-width="4"/>
+ </svg>
+ <h3 style="left:40px;bottom:2px;color:#ff1f4a;font-size:30px">BEFORE</h3>
+ <h3 style="left:250px;bottom:2px;color:#00a38a;font-size:30px">AFTER</h3>
+ <div class="abs" style="right:14px;top:14px;font-family:Bungee;font-size:18px;color:#ff1f4a">150 ms!</div>
+</div>
+<div class="abs title">
+ <div class="sunset">Sunset Overdrive</div>
+ <div class="iofix">IOFIX</div>
+</div>
+<div class="abs tape">NO MORE <b>TRAVERSAL STUTTER</b></div>
+<div class="abs sticker" style="left:70px;top:446px;background:#00f0d8;transform:rotate(-3deg)">SSD STREAMING FIX</div>
+<div class="abs sticker" style="left:358px;top:440px;background:#ffe81f;transform:rotate(2deg)">SHADER PRE-CACHE</div>
+<div class="abs sticker" style="left:82px;top:508px;background:#fff;transform:rotate(1.5deg)">FPS LIMITER</div>
+<div class="abs sticker" style="left:270px;top:512px;background:#ff2d8a;color:#fff;transform:rotate(-2deg);text-shadow:2px 2px 0 #111">NO GRAIN / NO BLUR</div>
+<div class="abs sticker" style="left:620px;top:500px;background:#111;color:#ffe81f;transform:rotate(-4deg);box-shadow:5px 5px 0 #00f0d8">WINDOWS + LINUX / DECK</div>
+<div class="abs ver" style="left:590px;top:190px;transform:rotate(12deg)">v2.6.1</div>
+<div class="abs foot">OPEN SOURCE &middot; MIT</div>
+</div>
+<script>
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg';
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const rays=document.getElementById('rays');
+for(let i=0;i<18;i++){const a0=i/18*Math.PI*2,a1=a0+Math.PI/36,R=1800,cx=1010,cy=470;
+ el(rays,'polygon',{points:`${cx},${cy} ${cx+R*Math.cos(a0)},${cy+R*Math.sin(a0)} ${cx+R*Math.cos(a1)},${cy+R*Math.sin(a1)}`})}
+const st=document.getElementById('stripes');
+for(let i=0;i<9;i++){const y=430+i*i*4+i*14,h=3+i*2.1;el(st,'rect',{x:700,y,width:640,height:h})}
+function city(g,base,minH,maxH,minW,maxW,extra){let x=-20;while(x<1300){const w=minW+r()*(maxW-minW),h=minH+r()*(maxH-minH);
+ el(g,'rect',{x,y:base-h,width:w,height:h+300});
+ if(extra&&r()<.35){el(g,'rect',{x:x+w*.3,y:base-h-34,width:w*.4,height:34});
+   el(g,'line',{x1:x+w/2,y1:base-h-34,x2:x+w/2,y2:base-h-74,'stroke-width':4})}
+ if(extra&&r()<.25){const cx=x+w/2;el(g,'ellipse',{cx,cy:base-h-46,rx:22,ry:26});
+   el(g,'rect',{x:cx-20,y:base-h-26,width:6,height:26});el(g,'rect',{x:cx+14,y:base-h-26,width:6,height:26})}
+ x+=w+(extra?4:2)}}
+city(document.getElementById('cityfar'),575,50,190,34,90,false);
+city(document.getElementById('citynear'),630,25,105,46,115,true);
+const cn=document.getElementById('citynear');
+for(let i=0;i<150;i++){const x=r()*1280,y=555+r()*90;el(cn,'rect',{x,y,width:7,height:10,fill:r()<.5?'#ffe81f':'#00f0d8',stroke:'none',opacity:.85})}
+const rail=document.getElementById('rail');
+const P='M-40 610 Q 470 530 1320 575';
+el(rail,'path',{d:P,fill:'none',stroke:'#111','stroke-width':15});
+el(rail,'path',{d:P,fill:'none',stroke:'#00f0d8','stroke-width':6});
+for(let t=0.03;t<1;t+=.07){const x=(1-t)*(1-t)*-40+2*(1-t)*t*470+t*t*1320,y=(1-t)*(1-t)*610+2*(1-t)*t*530+t*t*575;
+ el(rail,'rect',{x:x-4,y:y+6,width:8,height:120,fill:'#111'})}
+const sp=document.getElementById('splat');
+const blobs=[[720,150,'#00f0d8'],[40,40,'#ffe81f'],[1240,400,'#00f0d8'],[1250,30,'#ff2d8a']];
+for(const [bx,by,c] of blobs){el(sp,'circle',{cx:bx,cy:by,r:20+r()*16,fill:c,stroke:'#111','stroke-width':3});
+ for(let i=0;i<22;i++){const a=r()*6.28,d=26+r()*90;el(sp,'circle',{cx:bx+Math.cos(a)*d,cy:by+Math.sin(a)*d,r:Math.max(1.2,1.5+r()*(9-d/16)),fill:c})}
+ for(let i=0;i<3;i++){const dx=bx-14+r()*28;el(sp,'rect',{x:dx,y:by,width:5,height:40+r()*60,rx:2.5,fill:c})}}
+let b=[],a=[];
+for(let i=0;i<=28;i++){const x=26+i*6.2;let y=185-r()*12;if([4,9,13,18,22,26].includes(i))y=62+r()*60;b.push(x+','+y)}
+for(let i=0;i<=28;i++){const x=212+i*6.4;a.push(x+','+(180-r()*5))}
+document.getElementById('before').setAttribute('points',b.join(' '));
+document.getElementById('after').setAttribute('points',a.join(' '));
+</script>
+</body></html>

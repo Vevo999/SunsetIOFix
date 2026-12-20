@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="SunsetIOFix banner" width="100%"></p>
+
 # SunsetIOFix
 
 Open-source stutter fix for **Sunset Overdrive (PC)** on fast SSDs.
