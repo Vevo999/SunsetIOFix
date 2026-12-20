@@ -2,7 +2,7 @@
 
 [English](#english) · [Português](#português)
 
-README: [English](README.md) · [Português](README.pt-BR.md)
+README: [English](README.md#english) · [Português](README.md#português)
 
 ---
 
@@ -70,7 +70,7 @@ O SunsetIOFix tira a maior parte desses travamentos sem mudar o visual do jogo.
 Nos testes (DirectX 11 nativo, SSD NVMe) os picos de frametime caíram mais da metade e 99% dos frames ficaram em torno de 5 ms.
 
 ### Instalar no Windows
-1. Baixe a versão mais recente (ou compile, veja o [README](README.md#build)).
+1. Baixe a versão mais recente (ou compile, veja o [README](README.md#compilar)).
 2. Na Steam: clique com o botão direito em **Sunset Overdrive > Gerenciar > Explorar arquivos locais**.
 3. Copie `XInput9_1_0.dll` e `SunsetIOFix.ini` para junto do `Sunset.exe`.
 4. Jogue. Depois de fechar, o `SunsetIOFix.log` na mesma pasta confirma que carregou.
