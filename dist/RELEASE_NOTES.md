@@ -1,4 +1,4 @@
-## Sunset OverDrive Traversal Stutter for SSD's
+## Sunset Overdrive SSD Traversal Stutter Fix
 
 Fixes the traversal stutter (20-150 ms hitches) that **Sunset Overdrive (PC)** has on fast SSDs/NVMe, without changing how the game looks.
 Corrige os travamentos de travessia (20-150 ms) do **Sunset Overdrive (PC)** em SSD/NVMe, sem mudar o visual do jogo.

@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/banner.png" alt="SunsetIOFix banner" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="Sunset Overdrive SSD Traversal Stutter Fix banner" width="100%"></p>
 
-# SunsetIOFix
+# Sunset Overdrive SSD Traversal Stutter Fix
 
 [English](#english) · [Português](#português)
 
@@ -8,13 +8,15 @@
 
 ## English
 
+_Formerly **SunsetIOFix**. The files (`XInput9_1_0.dll`, `SunsetIOFix.ini`, `SunsetIOFix.log`) keep their names._
+
 Open-source stutter fix for **Sunset Overdrive (PC)** on fast SSDs.
 
 📖 **[Quick tutorial (English / Português)](TUTORIAL.md)**
 
 On NVMe/SATA SSDs the game streams a whole batch of textures in a single frame and then
 creates hundreds of GPU resources at once, which causes traversal hitches (20-200 ms).
-On old HDDs this doesn't happen because the data arrives slowly. SunsetIOFix paces the
+On old HDDs this doesn't happen because the data arrives slowly. Sunset Overdrive SSD Traversal Stutter Fix paces the
 game's reads from `assets_archive` so they arrive the way an HDD would deliver them.
 
 ### What it does
@@ -60,11 +62,13 @@ Pushing a tag like `v2.6.1` runs `.github/workflows/release.yml`, which builds t
 the Windows and Linux/Steam Deck zips (with source and SHA-256 checksums) as a GitHub Release.
 
 ### Licenses
-SunsetIOFix is under the MIT license. MinHook is under BSD 2-Clause (see `LICENSE-MinHook.txt`).
+Sunset Overdrive SSD Traversal Stutter Fix is under the MIT license. MinHook is under BSD 2-Clause (see `LICENSE-MinHook.txt`).
 
 ---
 
 ## Português
+
+_Antes chamado **SunsetIOFix**. Os arquivos (`XInput9_1_0.dll`, `SunsetIOFix.ini`, `SunsetIOFix.log`) mantêm os nomes._
 
 Correção de travamentos (stutter), de código aberto, para o **Sunset Overdrive (PC)** em SSDs rápidos.
 
@@ -72,7 +76,7 @@ Correção de travamentos (stutter), de código aberto, para o **Sunset Overdriv
 
 Em SSDs NVMe/SATA o jogo carrega um lote inteiro de texturas num único frame e depois
 cria centenas de recursos na GPU de uma vez, o que causa engasgos ao atravessar a cidade
-(20–200 ms). Em HDs antigos isso não acontece, porque os dados chegam devagar. O SunsetIOFix
+(20–200 ms). Em HDs antigos isso não acontece, porque os dados chegam devagar. O Sunset Overdrive SSD Traversal Stutter Fix
 dosa as leituras que o jogo faz do `assets_archive` para que cheguem no ritmo de um HD.
 
 ### O que ele faz
@@ -119,4 +123,4 @@ Ao enviar uma tag como `v2.6.1`, o `.github/workflows/release.yml` compila a DLL
 os zips para Windows e Linux/Steam Deck (com o código-fonte e os checksums SHA-256) como um GitHub Release.
 
 ### Licenças
-O SunsetIOFix usa a licença MIT. O MinHook usa a BSD 2-Clause (veja `LICENSE-MinHook.txt`).
+O Sunset Overdrive SSD Traversal Stutter Fix usa a licença MIT. O MinHook usa a BSD 2-Clause (veja `LICENSE-MinHook.txt`).

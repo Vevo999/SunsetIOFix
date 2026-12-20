@@ -1,4 +1,4 @@
-# SunsetIOFix – Quick Tutorial / Tutorial Rápido
+# Sunset Overdrive SSD Traversal Stutter Fix – Quick Tutorial / Tutorial Rápido
 
 [English](#english) · [Português](#português)
 
@@ -10,7 +10,7 @@ README: [English](README.md#english) · [Português](README.md#português)
 
 ### Why use it
 Sunset Overdrive on PC hitches while you grind and run across the city, especially on an SSD.
-SunsetIOFix removes most of that stutter without changing how the game looks.
+Sunset Overdrive SSD Traversal Stutter Fix removes most of that stutter without changing how the game looks.
 
 | Benefit | What you get |
 |---|---|
@@ -56,7 +56,7 @@ Delete `XInput9_1_0.dll`, `SunsetIOFix.ini`, `SunsetIOFix.log` and `SunsetShader
 
 ### Por que usar
 No PC, o Sunset Overdrive engasga enquanto você corre e desliza pela cidade, principalmente em SSD.
-O SunsetIOFix tira a maior parte desses travamentos sem mudar o visual do jogo.
+O Sunset Overdrive SSD Traversal Stutter Fix tira a maior parte desses travamentos sem mudar o visual do jogo.
 
 | Benefício | O que você ganha |
 |---|---|

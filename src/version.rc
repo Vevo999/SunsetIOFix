@@ -12,13 +12,13 @@ BEGIN
   BEGIN
     BLOCK "040904b0"
     BEGIN
-      VALUE "CompanyName", "SunsetIOFix (community mod)"
-      VALUE "FileDescription", "SunsetIOFix - Sunset Overdrive streaming stutter fix (XInput proxy)"
+      VALUE "CompanyName", "Sunset Overdrive SSD Traversal Stutter Fix (community mod)"
+      VALUE "FileDescription", "Sunset Overdrive SSD Traversal Stutter Fix (XInput proxy)"
       VALUE "FileVersion", "2.6.1.0"
       VALUE "InternalName", "XInput9_1_0"
       VALUE "LegalCopyright", "Open source mod. Uses MinHook (BSD 2-Clause)."
       VALUE "OriginalFilename", "XInput9_1_0.dll"
-      VALUE "ProductName", "SunsetIOFix"
+      VALUE "ProductName", "Sunset Overdrive SSD Traversal Stutter Fix"
       VALUE "ProductVersion", "2.6.1.0"
     END
   END
