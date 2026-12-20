@@ -2,6 +2,8 @@
 
 [English](#english) · [Português](#português)
 
+README: [English](README.md) · [Português](README.pt-BR.md)
+
 ---
 
 ## English

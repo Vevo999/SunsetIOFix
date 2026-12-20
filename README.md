@@ -2,6 +2,8 @@
 
 # SunsetIOFix
 
+**English** · [Português](README.pt-BR.md)
+
 Open-source stutter fix for **Sunset Overdrive (PC)** on fast SSDs.
 
 📖 **[Quick tutorial (English / Português)](TUTORIAL.md)**
