@@ -2,6 +2,15 @@
 
 # Sunset Overdrive SSD Traversal Stutter Fix
 
+## ⬇️ Download
+
+| | Windows | Linux / Steam Deck |
+|---|---|---|
+| **Ultrawide v2.7** (21:9, 32:9...)<br>Stutter fix + ultrawide / Correção de travamentos + ultrawide | **[Download .zip](https://github.com/Vevo999/SunsetIOFix/releases/download/v2.7-ultrawide/SunsetIOFix_Ultrawide_Windows_DX11_v2.7-ultrawide.zip)** | **[Download .zip](https://github.com/Vevo999/SunsetIOFix/releases/download/v2.7-ultrawide/SunsetIOFix_Ultrawide_Linux_SteamDeck_v2.7-ultrawide.zip)** |
+| **Standard v2.6.1** (16:9)<br>Stutter fix only / Só a correção de travamentos | **[Download .zip](https://github.com/Vevo999/SunsetIOFix/releases/download/v2.6.1/SunsetIOFix_Windows_DX11_v2.6.1.zip)** | **[Download .zip](https://github.com/Vevo999/SunsetIOFix/releases/download/v2.6.1/SunsetIOFix_Linux_SteamDeck_v2.6.1.zip)** |
+
+Install only one of them. / Instale só uma delas. · [All releases / Todas as versões](https://github.com/Vevo999/SunsetIOFix/releases)
+
 [English](#english) · [Português](#português)
 
 ---
@@ -44,6 +53,16 @@ It does **not**:
 - persist outside the game folder
 
 It only imports `KERNEL32.dll` and `msvcrt.dll`.
+
+### Ultrawide version (v2.7)
+Same stutter fix, plus full-width support for screens wider than 16:9:
+
+- **FOV:** follows the screen ratio, so you see more at the sides with no zoom and no crop.
+- **Map:** the full-screen map and the pause menu background reach the screen edges, not stretched.
+- **Cutscenes:** real-time scenes fill the screen. Prerecorded videos stay 16:9 with black bars, so they are never stretched.
+- **HUD:** health, ammo, minimap and objectives sit near the screen edges.
+
+Tested in the game at 3440x1440. Other ratios were only checked outside the game. Details, options and source code: [ultrawide branch](https://github.com/Vevo999/SunsetIOFix/tree/ultrawide#readme).
 
 ### Install
 1. Copy `XInput9_1_0.dll` and `SunsetIOFix.ini` next to `Sunset.exe`.
@@ -105,6 +124,16 @@ Ele **não**:
 - deixa nada fora da pasta do jogo
 
 Ele só importa `KERNEL32.dll` e `msvcrt.dll`.
+
+### Versão ultrawide (v2.7)
+A mesma correção de travamentos, mais o suporte a telas mais largas que 16:9:
+
+- **FOV:** acompanha a proporção da tela, então você vê mais dos lados, sem zoom e sem cortar.
+- **Mapa:** o mapa de tela cheia e o fundo do menu de pausa vão até as bordas, sem esticar.
+- **Cutscenes:** as cenas em tempo real ocupam a tela inteira. Vídeos gravados ficam em 16:9 com barras pretas, para nunca esticar.
+- **HUD:** vida, munição, minimapa e objetivos ficam perto das bordas da tela.
+
+Testado no jogo em 3440x1440. As outras proporções só foram conferidas fora do jogo. Detalhes, opções e código-fonte: [branch ultrawide](https://github.com/Vevo999/SunsetIOFix/tree/ultrawide#readme).
 
 ### Instalação
 1. Copie `XInput9_1_0.dll` e `SunsetIOFix.ini` para junto do `Sunset.exe`.
