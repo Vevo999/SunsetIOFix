@@ -2,6 +2,15 @@
 
 # Sunset Overdrive SSD Traversal Stutter Fix
 
+## ⬇️ Download
+
+| | Windows | Linux / Steam Deck |
+|---|---|---|
+| **Ultrawide v2.7** (21:9, 32:9...)<br>Stutter fix + ultrawide / Correção de travamentos + ultrawide | **[Download .zip](https://github.com/Vevo999/SunsetIOFix/releases/download/v2.7-ultrawide/SunsetIOFix_Ultrawide_Windows_DX11_v2.7-ultrawide.zip)** | **[Download .zip](https://github.com/Vevo999/SunsetIOFix/releases/download/v2.7-ultrawide/SunsetIOFix_Ultrawide_Linux_SteamDeck_v2.7-ultrawide.zip)** |
+| **Standard v2.6.1** (16:9)<br>Stutter fix only / Só a correção de travamentos | **[Download .zip](https://github.com/Vevo999/SunsetIOFix/releases/download/v2.6.1/SunsetIOFix_Windows_DX11_v2.6.1.zip)** | **[Download .zip](https://github.com/Vevo999/SunsetIOFix/releases/download/v2.6.1/SunsetIOFix_Linux_SteamDeck_v2.6.1.zip)** |
+
+Install only one of them. / Instale só uma delas. · [All releases / Todas as versões](https://github.com/Vevo999/SunsetIOFix/releases)
+
 [English](#english) · [Português](#português)
 
 ---
