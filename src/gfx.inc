@@ -479,15 +479,16 @@ static void LimitFps() {
     while (Now() < g_nextFrame) YieldProcessor();
     g_nextFrame += period;
 }
+#include "wide.inc"
 static HRESULT STDMETHODCALLTYPE h_Present(IDXGISwapChain* sc, UINT si, UINT fl) {
     if (t_inPresent) return g_realPresent(sc, si, fl);   // another hook chained back to us
     struct G { G() { t_inPresent++; } ~G() { t_inPresent--; } } g;
-    InterlockedIncrement64(&g_presentCalls); ApplyPostFxOverrides(); LimitFps(); OnFrame(); double t0 = Now(); HRESULT r = o_Present(sc, si, fl); g_presentDur = (Now() - t0) * 1000.0; return r;
+    InterlockedIncrement64(&g_presentCalls); ApplyPostFxOverrides(); if (!(fl & DXGI_PRESENT_TEST)) WideBars(sc); LimitFps(); OnFrame(); double t0 = Now(); HRESULT r = o_Present(sc, si, fl); g_presentDur = (Now() - t0) * 1000.0; return r;
 }
 static HRESULT STDMETHODCALLTYPE h_Present1(IDXGISwapChain1* sc, UINT si, UINT fl, const DXGI_PRESENT_PARAMETERS* p) {
     if (t_inPresent) return g_realPresent1(sc, si, fl, p);
     struct G { G() { t_inPresent++; } ~G() { t_inPresent--; } } g;
-    InterlockedIncrement64(&g_presentCalls); ApplyPostFxOverrides(); LimitFps(); OnFrame(); double t0 = Now(); HRESULT r = o_Present1(sc, si, fl, p); g_presentDur = (Now() - t0) * 1000.0; return r;
+    InterlockedIncrement64(&g_presentCalls); ApplyPostFxOverrides(); if (!(fl & DXGI_PRESENT_TEST)) WideBars(sc); LimitFps(); OnFrame(); double t0 = Now(); HRESULT r = o_Present1(sc, si, fl, p); g_presentDur = (Now() - t0) * 1000.0; return r;
 }
 // Present/Present1 are hooked by patching the swap chain's vtable slot (not the function body).
 // On native DXGI, overlays (Steam, NVIDIA, Discord, RTSS...) patch the body of Present after us and
@@ -526,6 +527,7 @@ static HRESULT STDMETHODCALLTYPE h_CreateSwapChainForHwnd(IDXGIFactory2* f, IUnk
     HRESULT r = o_CreateSwapChainForHwnd(f, dev, w, d, fd, o, out); if (SUCCEEDED(r) && out) HookSwapChain(*out); return r;
 }
 static HRESULT WINAPI h_CreateDXGIFactory1(REFIID riid, void** pp) {
+    WideInstall("CreateDXGIFactory1");
     HRESULT r = o_CreateDXGIFactory1(riid, pp);
     if (SUCCEEDED(r) && pp && *pp) {
         IUnknown* u = (IUnknown*)*pp; IDXGIFactory* f = nullptr;
@@ -539,6 +541,7 @@ static HRESULT WINAPI h_CreateDXGIFactory1(REFIID riid, void** pp) {
     return r;
 }
 static HRESULT WINAPI h_D3D11CreateDevice(IDXGIAdapter* a, D3D_DRIVER_TYPE dt, HMODULE sw, UINT fl, const D3D_FEATURE_LEVEL* fls, UINT nfl, UINT sdk, ID3D11Device** dev, D3D_FEATURE_LEVEL* ofl, ID3D11DeviceContext** ctx) {
+    WideInstall("D3D11CreateDevice");
     UINT fl0 = fl;
     // Native D3D11: a SINGLETHREADED device must not be touched from other threads. The shader
     // precache creates shaders on a background thread, so make the device thread-safe (DXVK always is).
@@ -612,7 +615,7 @@ static void* ExeImport(const char* dll, const char* fn) {
     return nullptr;
 }
 static void InstallGfx() {
-    if (!g_frameLog) return;
+    if (!g_frameLog && !g_wide) return;
     void* f = ExeImport("dxgi.dll", "CreateDXGIFactory1");
     if (!f) f = (void*)GetProcAddress(GetModuleHandleW(L"dxgi"), "CreateDXGIFactory1");
     void* d = ExeImport("d3d11.dll", "D3D11CreateDevice");

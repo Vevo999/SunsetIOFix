@@ -277,6 +277,14 @@ static void LoadConfig() {
     g_bgMaxWaitMs  = IniD(ini, L"LoaderMaxWaitMs", 8);
     g_noMBlur      = (int)IniD(ini, L"DisableMotionBlur", 0);
     g_hitchMs      = IniD(ini, L"SpikeThresholdMs", 6);
+    g_wide         = (int)IniD(ini, L"Ultrawide", 1);
+    g_wideFov      = (int)IniD(ini, L"AdaptiveFOV", 1);
+    g_wideBars     = (int)IniD(ini, L"CutsceneBars", 0);
+    g_wideHud      = (int)IniD(ini, L"HudWide", 1);
+    g_wideMenu     = (int)IniD(ini, L"MenuWide", 1);
+    g_hudSpread    = IniD(ini, L"HudSpread", 100);
+    if (g_hudSpread < 0) g_hudSpread = 0;
+    if (g_hudSpread > 100) g_hudSpread = 100;
     if (g_rateBps < 1048576.0) g_rateBps = 1048576.0;
 }
 
@@ -339,10 +347,11 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         wchar_t* s = wcsrchr(g_dir, L'\\'); if (s) s[1] = 0;
         LoadConfig();
         if (g_logLevel) { wchar_t lp[MAX_PATH]; swprintf(lp, MAX_PATH, L"%lsSunsetIOFix.log", g_dir); g_log = _wfopen(lp, L"w"); }
-        Log("SunsetIOFix 2.6 loaded, main thread %lu", g_mainTid);
+        Log("SunsetIOFix 2.7 ultrawide loaded, main thread %lu", g_mainTid);
         Log("config: Enabled=%d MaxMBps=%.0f BurstMB=%.0f MinLatencyMs=%.1f OnlyAssetArchive=%d PaceMainThread=%d LowerStreamingThreadPriority=%d",
             g_enabled, g_rateBps / 1048576.0, g_burstBytes / 1048576.0, g_minLatencyS * 1000.0, g_onlyArchive, g_throttleMain, g_ioPriority);
         Log("config: ReadbackFix=%d ReadbackMaxBytes=%u ReadbackMaxWaitMs=%.1f FrameTimeLog=%d RenderThreadPriority=%d LoaderThreadPriority=%d ShaderPrecache=%d FPSLimit=%.0f LoaderBudgetMs=%.1f LoaderMaxWaitMs=%.0f", g_rbFix, g_rbMax, g_rbWaitMs, g_frameLog, g_renderPrio, g_loaderPrio, g_shaderCache, g_fpsLimit, g_bgBudgetMs, g_bgMaxWaitMs);
+        Log("config: Ultrawide=%d AdaptiveFOV=%d CutsceneBars=%d HudWide=%d HudSpread=%.0f MenuWide=%d", g_wide, g_wideFov, g_wideBars, g_wideHud, g_hudSpread, g_wideMenu);
         Install();
     }
     return TRUE;

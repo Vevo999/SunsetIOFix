@@ -1,7 +1,21 @@
 ==========================================================
- SunsetIOFix v2.6.1 - Sunset Overdrive (PC) - WINDOWS - NATIVE DIRECTX 11
+ SunsetIOFix v2.7 ULTRAWIDE - Sunset Overdrive (PC) - WINDOWS - NATIVE DIRECTX 11
  Fix for traversal stutter when the game is on an SSD
 ==========================================================
+
+ULTRAWIDE (21:9, 32:9 and other wide screens; 16:9 is unchanged)
+----------------------------------------------------------------
+Pick your ultrawide resolution in the game's video options. Use the original
+Sunset.exe: undo any other 21:9 fix (hex edit) first.
+  Ultrawide=1       -> full screen width (0 turns off everything below)
+  AdaptiveFOV=1     -> shows more at the sides, no zoom and no crop
+  CutsceneBars=0    -> real-time cutscenes fill the screen (1 = 16:9 with black bars)
+  HudWide=1         -> HUD at the screen edges, not stretched
+  HudSpread=100     -> how far the HUD moves to the edges, in % (50 = halfway)
+  MenuWide=1        -> full-screen map and pause menu background fill the screen
+Prerecorded videos always stay 16:9 with black bars, never stretched.
+Played in the game at 3440x1440. Other ratios (up to triple screens) were only
+checked outside the game. If something looks wrong, send SunsetIOFix.log.
 
 WHAT IT DOES
 ------------
@@ -54,7 +68,7 @@ INSTALLATION
    Sunset.exe. Replace if asked.
 4. Start the game normally.
 5. To confirm: after playing, SunsetIOFix.log appears in the game folder
-   with the line "SunsetIOFix 2.6 loaded".
+   with the line "SunsetIOFix 2.7 ultrawide loaded".
 
 FIRST RUN
 ---------

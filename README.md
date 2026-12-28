@@ -19,6 +19,18 @@ creates hundreds of GPU resources at once, which causes traversal hitches (20-20
 On old HDDs this doesn't happen because the data arrives slowly. Sunset Overdrive SSD Traversal Stutter Fix paces the
 game's reads from `assets_archive` so they arrive the way an HDD would deliver them.
 
+### Ultrawide version
+This branch is the stutter fix **plus ultrawide support** (21:9, 24:10, 32:9, triple screens). It is released separately from v2.6.1; on a 16:9 screen use either.
+
+- The game uses the full screen width instead of 16:9 with black sides.
+- **Adaptive FOV:** you see more at the sides, with no zoom and no crop at the top or bottom.
+- **Real-time cutscenes** fill the screen (`CutsceneBars=1` brings back 16:9 with black bars). Prerecorded videos stay 16:9 with bars, so they are never stretched.
+- **HUD, objective markers, full-screen map and pause menu background** are placed for the wide screen.
+
+How it works: it patches the running game's memory only (`Sunset.exe` on disk is not modified). It checks the expected game code first and turns itself off if the game version is different.
+
+Tested in the game at 3440x1440 on Windows. Other ratios were only checked outside the game. Cutscenes were made for 16:9, so something not meant to be seen may show at the sides.
+
 ### What it does
 It's a proxy `XInput9_1_0.dll`. It forwards every XInput call to the real system DLL and
 also does the following:
@@ -78,6 +90,18 @@ Em SSDs NVMe/SATA o jogo carrega um lote inteiro de texturas num único frame e 
 cria centenas de recursos na GPU de uma vez, o que causa engasgos ao atravessar a cidade
 (20–200 ms). Em HDs antigos isso não acontece, porque os dados chegam devagar. O Sunset Overdrive SSD Traversal Stutter Fix
 dosa as leituras que o jogo faz do `assets_archive` para que cheguem no ritmo de um HD.
+
+### Versão ultrawide
+Esta branch é a correção de travamentos **mais o suporte a ultrawide** (21:9, 24:10, 32:9, três telas). Ela é publicada separada da v2.6.1; em tela 16:9, qualquer uma serve.
+
+- O jogo usa a largura toda da tela, em vez de 16:9 com os lados pretos.
+- **FOV adaptativo:** você vê mais dos lados, sem zoom e sem cortar em cima ou embaixo.
+- **Cenas de corte em tempo real** ocupam a tela inteira (`CutsceneBars=1` volta para 16:9 com barras pretas). Vídeos gravados ficam em 16:9 com barras, para nunca esticar.
+- **HUD, marcadores de objetivo, mapa de tela cheia e fundo do menu de pausa** ficam posicionados para a tela larga.
+
+Como funciona: só altera a memória do jogo aberto (o `Sunset.exe` no disco não é modificado). Antes, confere se o código do jogo é o esperado e se desliga sozinho se a versão for outra.
+
+Testado no jogo em 3440x1440 no Windows. As outras proporções só foram conferidas fora do jogo. As cenas foram feitas para 16:9, então pode aparecer nas laterais algo que não era para ser visto.
 
 ### O que ele faz
 É uma `XInput9_1_0.dll` proxy. Ela repassa todas as chamadas de XInput para a DLL real do

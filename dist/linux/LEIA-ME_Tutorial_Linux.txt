@@ -1,5 +1,5 @@
 ==========================================================
- SunsetIOFix v2.6.1 - Sunset Overdrive (PC) - LINUX / STEAM DECK
+ SunsetIOFix v2.7 ULTRAWIDE - Sunset Overdrive (PC) - LINUX / STEAM DECK
  Correção de travamentos (stutters) de travessia em SSD
  (Proton, Wine, Lutris, Heroic)
 ==========================================================
@@ -7,6 +7,20 @@
 O jogo só existe para Windows, então no Linux ele roda pelo Proton/Wine.
 A correção é a mesma DLL do Windows. A diferença é que é preciso dizer
 ao Proton para usar a DLL do mod no lugar da dele (WINEDLLOVERRIDES).
+
+ULTRAWIDE (21:9, 32:9 e outras telas largas; em 16:9 nada muda)
+---------------------------------------------------------------
+Escolha a resolução ultrawide nas opções de vídeo do jogo. Use o Sunset.exe
+original: desfaça antes qualquer outro fix de 21:9 (edição hexadecimal).
+  Ultrawide=1       -> usa a largura toda da tela (0 desliga tudo abaixo)
+  AdaptiveFOV=1     -> mostra mais dos lados, sem zoom e sem cortar
+  CutsceneBars=0    -> cenas de corte em tempo real na tela inteira (1 = 16:9 com barras pretas)
+  HudWide=1         -> HUD nas bordas da tela, sem esticar
+  HudSpread=100     -> quanto o HUD vai para as bordas, em % (50 = no meio do caminho)
+  MenuWide=1        -> mapa de tela cheia e fundo do menu de pausa na tela inteira
+Vídeos gravados ficam sempre em 16:9 com barras pretas, sem esticar.
+Jogado em 3440x1440. As outras proporções (até três telas) só foram conferidas
+fora do jogo. Se algo ficar errado, envie o SunsetIOFix.log.
 
 O QUE FAZ
 ---------
@@ -64,7 +78,7 @@ Heroic: Configurações do jogo > Avançado > Variáveis de ambiente, o mesmo.
 CONFIRMAR QUE FUNCIONOU
 -----------------------
 Depois de jogar, deve existir SunsetIOFix.log na pasta do jogo com a linha
-"SunsetIOFix 2.6 loaded". Se o arquivo não aparecer, a opção de
+"SunsetIOFix 2.7 ultrawide loaded". Se o arquivo não aparecer, a opção de
 inicialização não foi aplicada.
 
 PRIMEIRA VEZ
